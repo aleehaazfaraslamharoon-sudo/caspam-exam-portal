@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CASPAM Examination Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">CASPAM</span>
+      <span class="crumb" id="crumb">Dashboard</span>
+    </div>
+    <div class="top-right">
+      <div class="clock">
+        <strong id="clock-time">--:--:--</strong>
+        <small id="clock-date"></small>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <span id="theme-icon">◐</span>
+        <span id="theme-label">Dark</span>
+      </button>
+      <div class="avatar" id="avatar">S</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view active">
+
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">CASPAM · Bahauddin Zakariya University, Multan</p>
+          <h1>Examinations, <span class="hl">built on mathematics.</span></h1>
+          <p class="deck">A structured practice portal from the Centre for Advanced Studies in Pure and Applied Mathematics. Choose a chapter or a full subject, and let your preparation speak.</p>
+          <div class="hero-chips">
+            <span>Chapter-wise MCQs</span>
+            <span>Timed assessments</span>
+            <span>Syllabus-based generation</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn gold" id="explore-btn">Explore exams →</button>
+            <button class="btn outline" id="about-btn">About CASPAM</button>
+          </div>
+          <span class="date-chip" id="today-chip"></span>
+        </div>
+
+        <div class="hero-card">
+          <p class="eyebrow">Candidate</p>
+          <p class="greet">Welcome, <span id="greet-name">Candidate</span></p>
+          <div class="name-row">
+            <input type="text" id="student-name" placeholder="Your full name" maxlength="40" aria-label="Candidate name">
+            <button class="btn primary" id="save-name">Save</button>
+          </div>
+          <p class="fine" id="name-status">Name is required before starting an exam.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-num">01</span>
+          <strong id="stat-subjects">0</strong>
+          <small>Available exams</small>
+          <em>Subjects across science and mathematics</em>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">02</span>
+          <strong id="stat-completed">0</strong>
+          <small>Completed exams</small>
+          <em>Every attempt is a step forward</em>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">03</span>
+          <strong id="stat-average">—</strong>
+          <small>Average score</small>
+          <em>Your overall performance</em>
+        </div>
+      </div>
+
+      <div class="about panel" id="about">
+        <div class="about-copy">
+          <p class="eyebrow">About the centre</p>
+          <h2>Centre for Advanced Studies in Pure and Applied Mathematics</h2>
+          <p class="muted">CASPAM is an academic and research centre at Bahauddin Zakariya University, Multan. Its work spans pure and applied mathematics, from graph theory and rough-set based granular computing to applications in machine learning, financial analytics and supply-chain decision systems.</p>
+          <p class="muted">Under the direction of Dr. Imran Javaid, Professor of Mathematics, the centre supervises postgraduate research scholars and connects rigorous theory with real-world problems. This portal extends that mission into structured, self-paced assessment.</p>
+        </div>
+        <ul class="about-points">
+          <li><span>01</span><div><strong>Pure mathematics</strong><small>Analysis, algebra and combinatorics</small></div></li>
+          <li><span>02</span><div><strong>Applied research</strong><small>Models for data, finance and logistics</small></div></li>
+          <li><span>03</span><div><strong>Graduate supervision</strong><small>Research scholars at MPhil and PhD level</small></div></li>
+        </ul>
+      </div>
+
+      <div class="panel teacher" id="teacher">
+        <p class="eyebrow">Teacher console</p>
+        <h2>Generate MCQs from your syllabus</h2>
+        <p class="muted">Syllabus file (.txt or .md) upload karein ya text paste karein. Field aur subject chunein, aur portal us syllabus ke mutabiq 10 MCQs banayega.</p>
+        <div class="teacher-grid">
+          <label class="fld">Syllabus file<input type="file" id="syl-file" accept=".txt,.md"></label>
+          <label class="fld">Field<select id="syl-field"></select></label>
+          <label class="fld">Subject<select id="syl-subject"></select></label>
+        </div>
+        <label class="fld full">Syllabus text<textarea id="syl-text" rows="5" placeholder="Syllabus yahan paste karein..."></textarea></label>
+        <div class="teacher-actions">
+          <button class="btn primary" id="gen-teacher-btn">Generate 10 MCQs</button>
+          <p class="fine" id="teacher-status"></p>
+        </div>
+        <div class="teacher-preview" id="teacher-preview"></div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">Index of examinations</p>
+            <h2>Fields and subjects</h2>
+            <p class="muted">Har field mein 7 subjects hain. Start karne par question bank ya AI se 10 MCQs tayyar honge.</p>
+          </div>
+          <div class="exam-grid" id="subject-grid"></div>
+        </div>
+
+        <aside class="side">
+          <div class="panel progress-panel">
+            <p class="eyebrow">Progress</p>
+            <h3>Your progress</h3>
+            <p class="muted">A snapshot of your exam activity.</p>
+            <div id="chart"></div>
+          </div>
+
+          <div class="panel reminder">
+            <span class="spark" aria-hidden="true">✦</span>
+            <p class="eyebrow">A little reminder</p>
+            <h3>Learning has the power to create change when it starts with a genuine need.</h3>
+            <div class="reminder-foot">Read each question carefully, manage your time, and trust your preparation.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <p class="eyebrow">Record</p>
+        <h2>Attempt log</h2>
+        <p class="muted">Your most recent assessments.</p>
+      </div>
+      <div class="panel log" id="history"></div>
+    </section>
+
+    <!-- EXAM VIEW -->
+    <section id="view-exam" class="view">
+      <div class="exam-top">
+        <div>
+          <p class="eyebrow" id="exam-subject-label">Discipline</p>
+          <h2 id="exam-title">Assessment</h2>
+        </div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="panel question-card">
+          <div class="progress-row">
+            <span id="q-count">Item 1 of 10</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+          <div class="progress"><div id="progress-fill"></div></div>
+
+          <h3 id="question-text"></h3>
+          <div class="options" id="options"></div>
+
+          <div class="exam-actions">
+            <button class="btn ghost" id="prev-btn">← Previous</button>
+            <button class="btn primary" id="next-btn">Next →</button>
+            <button class="btn primary hidden" id="submit-btn">Submit assessment</button>
+          </div>
+        </div>
+
+        <aside class="panel nav-card">
+          <p class="eyebrow">Item navigator</p>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="legend">
+            <span><i class="sw answered"></i>Answered</span>
+            <span><i class="sw current"></i>Current</span>
+            <span><i class="sw empty"></i>Unanswered</span>
+          </div>
+          <button class="btn ghost full" id="exit-btn">Leave assessment</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="view-result" class="view">
+      <div class="panel result-card">
+        <p class="eyebrow" id="result-subject">Result</p>
+        <h1>Assessment report</h1>
+        <p class="deck" id="result-name"></p>
+
+        <div class="result-grid">
+          <div class="score-block">
+            <strong id="score-value">0</strong>
+            <small id="score-total">/ 10</small>
+          </div>
+          <div class="result-stats">
+            <div><small>Percentage</small><strong id="result-percent">0%</strong></div>
+            <div><small>Grade</small><strong id="result-grade">-</strong></div>
+            <div><small>Time used</small><strong id="result-time">-</strong></div>
+            <div><small>Outcome</small><strong id="result-outcome">-</strong></div>
+          </div>
+        </div>
+
+        <p class="deck" id="result-message"></p>
+
+        <h3 class="review-title">Item review</h3>
+        <div class="review" id="review"></div>
+
+        <div class="result-actions">
+          <button class="btn ghost" id="retry-btn">Retake assessment</button>
+          <button class="btn primary" id="home-btn">Return to dashboard</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 CASPAM Examination Portal · Centre for Advanced Studies in Pure and Applied Mathematics</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
